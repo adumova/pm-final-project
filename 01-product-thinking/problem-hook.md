@@ -34,7 +34,7 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 **Vision:** RouteLogic becomes the place where live delivery work actually happens, so frontline teams no longer need a backup channel.
 
-**What we're saying no to:** no new features for 12 weeks. Enterprise reporting stays, because it is why customers buy (UXR-10), but it moves out of the frontline screens. We hide it, we don't remove it.
+**What we're saying no to:** no new features for 12 weeks. Enterprise reporting stays, because it is why customers buy (UXR-10), but it moves out of the frontline screens. We hide it, we don't remove it. Routing quality (BUG-2068, UXR-05) is a real gap, and the competitor is known for routing (UXR-04), but it is Medium severity and the customer's main complaint is not finding the few functions they use. We fix speed first and review routing after 12 weeks.
 
 **How we'll know (set properly in Module 3):** fewer off-platform workarounds, and less time between a dispatcher's change and the driver seeing it.
 
