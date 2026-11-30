@@ -6,21 +6,25 @@
 
 ## Responses
 
-- **Moment of misery / red flag #1:** Route reassignments take 8–15 minutes to reach drivers with no notification, so they act on stale routes and the team uses WhatsApp as the real system (BUG-2044, Critical; UXR-02).
-- **Moment of misery / red flag #2:** Marking a stop delivered takes three taps across three screens, so a driver has started texting the dispatcher instead (BUG-2055, High; UXR-01).
-- **Moment of misery / red flag #3:** Completed stops can show "in progress" for 20–60 minutes, so dispatchers can't trust the dashboard (BUG-2072, Medium; UXR-09).
+- **Moment of misery / red flag #1:** Reassignments take 8–15 minutes to reach drivers, with no notification, so they drive stale routes and the team uses WhatsApp as the real system (BUG-2044, Critical; UXR-02).
+- **Moment of misery / red flag #2:** Marking a stop delivered takes three taps across three screens, so a driver texts the dispatcher instead (BUG-2055, High; UXR-01).
+- **Moment of misery / red flag #3:** Completed stops show "in progress" for 20–60 minutes, so dispatchers can't trust the board (BUG-2072, Medium; UXR-09).
 - **Product Health & Insights Summary (Claude's output):** See the full summary below.
-- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three, with the bug log's severities. It also noted that Medium may understate the status lag, because a dispatcher says they can't trust the board.
-- **Did it smooth over a critical frustration into a generic bullet point?:** Yes. The human context is gone: a driver doing three taps in the rain, at a doorstep, with a package in one hand. "Nobody can onboard on this in a day" also became general text about discovery and onboarding.
-- **Did the AI try to suggest features or a roadmap despite the constraints?:** No. There is no roadmap or recommendations section. It did add its own severity judgements (marked †) and said two logged ratings may be too low. I checked these against the data: they are reasonable, but they are its opinion, not logged severities, and logic leak #1 shows it can overreach.
-- **Logic leak / hallucination #1:** It links the competitor threat to our open routing defect. The ops manager's complaint is that frontline staff can't find the few functions they use. Nothing says our routing bug is why they are evaluating a competitor.
-- **Logic leak / hallucination #2:** It says repeated research complaints show the buried-actions rating may be low, and cites UXR-11 and UXR-12. UXR-12 is about paper manifests and speed, and says nothing about buried menus.
+- **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three, with the logged severities. It also flagged that Medium may understate the status lag.
+- **Did it smooth over a critical frustration into a generic bullet point?:** Yes. It dropped the human context: three taps in the rain, at a doorstep, with a package in one hand. "Nobody can onboard on this in a day" became generic text about onboarding.
+- **Did the AI try to suggest features or a roadmap despite the constraints?:** No. But it added its own severity ratings (marked †). I checked them: reasonable, but they are its opinion, not logged severities.
+- **Logic leak / hallucination #1:** It implies our routing bug explains the competitor threat. The customer's complaint is not finding the few functions they use (UXR-04). Nothing links our routing bug to the evaluation.
+- **Logic leak / hallucination #2:** It cites UXR-12 as a complaint about buried actions. UXR-12 is about paper backups and speed in general, and never mentions menus.
 
 ## My conclusion
 
-- **The real problem is trust in live data, not missing features.** When updates arrive late or take too long to enter, people move the work to WhatsApp, texts and paper.
-- **There are two separate causes.** Stability (crashes, offline) and speed (slow reassignments, three taps, status lag, buried actions). They need different fixes.
-- **The AI got the themes right but overreached** on causes and severity. I corrected those in the two logic leaks above.
+| Behaviour | Need | Pain point |
+|---|---|---|
+| Frontline teams run live coordination in WhatsApp, texts and paper | Trust that the app shows the current route and status | Updates take 8–60 minutes to arrive, and core actions take three taps |
+
+- **The real problem is trust in live data, not missing features.**
+- **Two causes, two fixes:** speed (slow updates, three taps, buried actions) and stability (crashes, offline).
+- **The AI got the themes right but overreached** on causes and severity, which I corrected above.
 
 ## Product Health & Insights Summary (Claude's output)
 
