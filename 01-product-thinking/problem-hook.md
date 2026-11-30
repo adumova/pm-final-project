@@ -61,4 +61,8 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 ## 7. Finalized hypothesis _(completed in Module 3)_
 
-> Based on interviews
+> Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet dispatchers will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.
+
+## Link to full artifact
+
+_[link to your Problem Hook Builder export]_
