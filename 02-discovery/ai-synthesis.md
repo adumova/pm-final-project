@@ -13,7 +13,7 @@
 - **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three, with the logged severities. It also flagged that Medium may understate the status lag.
 - **Did it smooth over a critical frustration into a generic bullet point?:** Yes. It dropped the human context: three taps in the rain, at a doorstep, with a package in one hand. "Nobody can onboard on this in a day" became generic text about onboarding.
 - **Did the AI try to suggest features or a roadmap despite the constraints?:** No. But it added its own severity ratings (marked †). I checked them: reasonable, but they are its opinion, not logged severities.
-- **Logic leak / hallucination #1:** It implies our routing bug explains the competitor threat. The customer's complaint is not finding the few functions they use (UXR-04). Nothing links our routing bug to the evaluation.
+- **Logic leak / hallucination #1:** It implies our routing bug explains the competitor threat. The customer's actual complaint is that frontline staff can't find the few functions they use (UXR-04). Nothing links our routing bug to the evaluation.
 - **Logic leak / hallucination #2:** It cites UXR-12 as a complaint about buried actions. UXR-12 is about paper backups and speed in general, and never mentions menus.
 
 ## My conclusion
