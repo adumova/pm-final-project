@@ -35,38 +35,30 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 **Vision:** RouteLogic is where live delivery work happens, so frontline teams no longer need a backup channel.
 
-**Strategy for the next 12 weeks:**
+**Strategy for the next 12 weeks (updated after the Module 3 data):**
 
 | Decision | What | Why |
 |---|---|---|
-| **Do** | Faster live updates (BUG-2044, BUG-2072) and core actions (BUG-2055, BUG-2079) | These are what push work into WhatsApp and texts |
+| **Do first** | Faster compliance logging | The biggest time sink: 14.6 min vs a 3-min benchmark, only 48% of coordinators get past it, and Compliance CSAT is 2.2 (Module 3) |
+| **Do next** | Faster live updates (BUG-2044, BUG-2072) and core actions (BUG-2055, BUG-2079). Targets: changes reach drivers in under 1 min, the board updates in under 2 | Strong interview evidence (WhatsApp as "the real system", UXR-02), but not measured in the Module 3 data |
 | **Fix first, separate track** | Crashes and offline (BUG-2031, BUG-2050) | Stability, not complexity. But a fast app that loses the route is not fast |
-| **Keep, but hide** | Enterprise reporting | It is why customers buy (UXR-10) |
+| **Keep, but hide** | Enterprise reporting | It is why customers buy (UXR-10), but only 8% of coordinators use it |
 | **Validate next** | Routing quality (BUG-2068) | The competitor is known for routing (UXR-04), but only one driver reports it (UXR-05) and it is Medium. Ask the evaluating account what drew them to the competitor. If routing ranks first, it moves into scope |
-| **Not now** | New features | All seven drivers want speed over new features (UXR-12) |
+| **Not now** | New features | All seven drivers want speed over new features (UXR-12), and the headline AI ETAs reach only 23% of coordinators |
 
-**How we'll know (outcomes, not outputs; first targets, refined in Module 3):**
-
-| Outcome | Today | First target |
-|---|---|---|
-| A dispatcher's change reaches the driver | 8–15 min (BUG-2044) | Under 1 min |
-| A driver's update shows on the dispatcher's board | 20–60 min (BUG-2072) | Under 2 min |
-| Stops marked delivered in the app, not by text | Baseline in Module 3 | Rising every month |
-| Largest enterprise account | Trialling a competitor | Renews |
-| **Guardrail:** use of enterprise reporting | Current level | No drop |
+**How we'll know** (full table in `03-analytics/hypothesis-and-metrics.md`):
+- **Leading:** workflow completion past the compliance step, 48% → 60%
+- **Lagging:** coordinator NPS, from −12 back above 0
+- **Guardrail:** no rise in compliance errors, and no drop in managers' satisfaction with reporting
 
 ## 6. Cold-read self-review
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | Yes. Our largest account is trialling a competitor, another renewal is at risk (UXR-10), and frontline usage is falling (scenario brief). |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. Our largest account is trialling a competitor, another renewal is at risk (UXR-10), coordinator NPS fell from +18 to −12, and 4 of 5 churned accounts cite complexity (Module 3). |
 | Is the moment of misery systemic, or just an edge case? | Systemic. The same workarounds appear across roles: WhatsApp (UXR-02), texting instead of tapping (UXR-01) and paper backups (UXR-12). |
-| Does the value proposition actually remove the obstacle? | Yes, if speed is the cause: all seven drivers rank speed above new features (UXR-12). The risk is stability: until crashes and offline are fixed, users will keep their backups. |
+| Does the value proposition actually remove the obstacle? | Partly. Speed is what users ask for (UXR-12), but the Module 3 data shows the biggest delay is compliance logging, so the hypothesis below targets that first. Stability is still a risk: until crashes and offline are fixed, users will keep their backups. |
 
-## 7. Finalized hypothesis _(complete in Module 3)_
+## 7. Finalized hypothesis _(completed in Module 3)_
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
-## Link to full artifact
-
-_[link to your Problem Hook Builder export]_
+> Based on interviews
