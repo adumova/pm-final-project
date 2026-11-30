@@ -1,4 +1,4 @@
-# Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
+# Problem Hook & Value Proposition: RouteLogic
 
 > **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md` — part of your submission.
 > Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
@@ -6,43 +6,33 @@
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Path:** RouteLogic Velocity (B2B)
 
-_One line on why you picked it._
+I know delivery and logistics operations, so I can judge the user problem and the trade-offs critically.
 
 ## 2. The strategic crisis
 
-_The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
-
-> If we do nothing for 12 months, the company will…
+> If we do nothing for 12 months, the company will risk losing its largest enterprise account and others to leaner rivals, and RouteLogic will be seen as an administrative system rather than a fast tool for daily operations.
 
 ## 3. The moment of misery
 
-_The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
-
-> The user is currently forced to…
+> The user is currently forced to work around RouteLogic, relying on group texts and phone photos from field teams to coordinate time-sensitive deliveries, because the product slows them down.
 
 ## 4. Problem hook
 
-_One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
-
-> We must solve [business risk] by addressing [user pain]…
+> We must stop enterprise accounts moving to leaner rivals by removing the daily friction that slows frontline coordinators and pushes live coordination outside RouteLogic.
 
 ## 5. Value proposition
 
-_Who it's for, the new value, and why it's urgent to launch now._
-
-> For **[who]**, we will **[value]** because **[urgent why]**.
+> For **frontline fleet coordinators**, we will **make seeing and acting on a live delivery update as quick as a group text, with enterprise features kept out of the way** because **our largest enterprise account is already trialling a leaner competitor**.
 
 ## 6. Cold-read self-review
 
-_Read your hook back as a skeptical stakeholder. If you don't feel the urgency, that's your data._
-
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-| Is the moment of misery systemic, or just an edge case? | _____ |
-| Does the value proposition actually remove the obstacle? | _____ |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. It threatens our largest enterprise account and comes with a sharp drop in daily usage, so it is more than a minor inconvenience. |
+| Is the moment of misery systemic, or just an edge case? | Likely systemic, since usage has declined among the people coordinating fleets in real time. I still need research to confirm how often the workaround happens. |
+| Does the value proposition actually remove the obstacle? | It targets speed and complexity directly. It only works if those are the real cause, which I need to test. |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
