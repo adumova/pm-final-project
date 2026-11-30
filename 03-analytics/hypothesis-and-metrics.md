@@ -6,12 +6,26 @@
 
 ## Finalized product hypothesis
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet dispatchers will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.
 
 ## Success metrics
 
 | Metric | Type | Target | Why it matters |
 |---|---|---|---|
-| _North-star_ | | _____ | _____ |
-| _Leading indicator_ | | _____ | _____ |
-| _Guardrail_ | | _____ | _____ |
+| Coordinator NPS | North-star (output, lagging) | From −12 back above 0 | It fell 30 points in two years, and 4 of 5 churned accounts cite complexity |
+| Workflow completion past the compliance step | Leading indicator (input) | 48% → 60% in the 6-week pilot | It is where the daily workflow breaks, and the build can move it directly |
+| Compliance logging time | Leading indicator (input) | 14.6 → under 5 min | The biggest time gap (+11.6 min vs benchmark), over a third of the 31 minutes lost per day |
+| Compliance record accuracy | Guardrail | No rise in errors | Faster must not mean wrong: compliance records have to stay correct |
+| Manager CSAT for compliance (3.9) and reporting (4.5) | Guardrail | No drop | Managers are the buyers; simplifying for the frontline must not cost their value |
+
+## How the data changed my hypothesis
+
+| Snapshot | What it showed | Effect on my hypothesis |
+|---|---|---|
+| Feature adoption by role | Coordinators use 3 core features; financial reporting 8%, AI ETAs 23% | Confirmed: they carry tools they don't use |
+| Daily workflow completion | Compliance checks take 14.6 min vs 3; only 48% get past that step | Pivot: the biggest leak is compliance, not live updates |
+| Account health & CSAT | NPS +18 → −12; Core Dispatch 4.1 but Compliance 2.2 | Confirmed the urgency; showed dispatch itself is not the main pain |
+
+**Key learning:** my hook was right about the crisis, complexity drives churn, but wrong about where the leak is. Interviews pointed to live updates; the data shows compliance checks are the biggest time sink.
+
+**Decision rule:** scale if completion past compliance reaches 60% with no rise in compliance errors. Pivot if logging gets faster but completion doesn't move. Stop if compliance errors rise.
