@@ -12,9 +12,15 @@
 - **Product Health & Insights Summary (Claude's output):** See the full summary below.
 - **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, all three, with the bug log's severities. It also noted that Medium may understate the status lag, because a dispatcher says they can't trust the board.
 - **Did it smooth over a critical frustration into a generic bullet point?:** Yes. The human context is gone: a driver doing three taps in the rain, at a doorstep, with a package in one hand. "Nobody can onboard on this in a day" also became general text about discovery and onboarding.
-- **Did the AI try to suggest features or a roadmap despite the constraints?:** No. There is no roadmap or recommendations section. It did add its own judgement on severity ratings, which I need to check.
+- **Did the AI try to suggest features or a roadmap despite the constraints?:** No. There is no roadmap or recommendations section. It did add its own severity judgements (marked †) and said two logged ratings may be too low. I checked these against the data: they are reasonable, but they are its opinion, not logged severities, and logic leak #1 shows it can overreach.
 - **Logic leak / hallucination #1:** It links the competitor threat to our open routing defect. The ops manager's complaint is that frontline staff can't find the few functions they use. Nothing says our routing bug is why they are evaluating a competitor.
 - **Logic leak / hallucination #2:** It says repeated research complaints show the buried-actions rating may be low, and cites UXR-11 and UXR-12. UXR-12 is about paper manifests and speed, and says nothing about buried menus.
+
+## My conclusion
+
+- **The real problem is trust in live data, not missing features.** When updates arrive late or take too long to enter, people move the work to WhatsApp, texts and paper.
+- **There are two separate causes.** Stability (crashes, offline) and speed (slow reassignments, three taps, status lag, buried actions). They need different fixes.
+- **The AI got the themes right but overreached** on causes and severity. I corrected those in the two logic leaks above.
 
 ## Product Health & Insights Summary (Claude's output)
 
