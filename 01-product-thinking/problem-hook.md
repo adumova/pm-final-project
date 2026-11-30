@@ -16,7 +16,11 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 ## 3. The moment of misery
 
-> The user is currently forced to work around RouteLogic, relying on group texts and phone photos from field teams to coordinate time-sensitive deliveries, because the product slows them down.
+> The user is currently forced to work around RouteLogic, relying on WhatsApp groups, texts, phone calls and paper manifests to coordinate time-sensitive deliveries, because the product slows them down.
+
+**Evidence:** a dispatcher's team uses a WhatsApp group as "the real system" because reassignments take 8–15 minutes to reach drivers (UXR-02, BUG-2044). A driver texts the dispatcher instead of tapping through three screens to mark a stop delivered (UXR-01, BUG-2055). Five of seven drivers in a focus group keep a paper manifest in case the app fails (UXR-12).
+
+**Who:** coordinators and drivers are two ends of the same loop. When the driver app is slow, the coordinator's board goes stale (UXR-09, BUG-2072), so fixing frontline speed means fixing both sides.
 
 ## 4. Problem hook
 
@@ -26,13 +30,15 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 > For **frontline fleet coordinators**, we will **make seeing and acting on a live delivery update as quick as a group text, with enterprise features kept out of the way** because **our largest enterprise account is already trialling a leaner competitor**.
 
+**Scope decision:** Velocity covers live updates (BUG-2044, BUG-2072) and the speed of core actions (BUG-2055, BUG-2079), because these are what push work into group texts. Crashes and offline failures (BUG-2031, BUG-2050) are stability problems, not complexity problems, so they are a precondition fixed in a separate track. Velocity cannot succeed without them: a fast app that loses the route is not fast.
+
 ## 6. Cold-read self-review
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | Yes. It threatens our largest enterprise account and comes with a sharp drop in daily usage, so it is more than a minor inconvenience. |
-| Is the moment of misery systemic, or just an edge case? | Likely systemic, since usage has declined among the people coordinating fleets in real time. I still need research to confirm how often the workaround happens. |
-| Does the value proposition actually remove the obstacle? | It targets speed and complexity directly. It only works if those are the real cause, which I need to test. |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. Our largest enterprise account is trialling a leaner competitor, another renewal is at risk (UXR-10), and frontline usage is falling. It is more than a minor inconvenience. |
+| Is the moment of misery systemic, or just an edge case? | Systemic. The same workaround appears across roles and accounts: a dispatcher's WhatsApp group (UXR-02), a driver texting instead of tapping (UXR-01), and five of seven drivers on paper (UXR-12). |
+| Does the value proposition actually remove the obstacle? | It targets the cause users name: all seven focus-group drivers ranked speed of core actions above any new feature (UXR-12). The risk is stability: if crashes and offline failures stay, users will keep their backups. |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
