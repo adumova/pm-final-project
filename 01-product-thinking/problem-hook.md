@@ -32,6 +32,12 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 **Scope decision:** Velocity covers live updates (BUG-2044, BUG-2072) and the speed of core actions (BUG-2055, BUG-2079), because these are what push work into group texts. Crashes and offline failures (BUG-2031, BUG-2050) are stability problems, not complexity problems, so they are a precondition fixed in a separate track. Velocity cannot succeed without them: a fast app that loses the route is not fast.
 
+**Vision:** RouteLogic becomes the place where live delivery work actually happens, so frontline teams no longer need a backup channel.
+
+**What we're saying no to:** no new features for 12 weeks. Enterprise reporting stays, because it is why customers buy (UXR-10), but it moves out of the frontline screens. We hide it, we don't remove it.
+
+**How we'll know (set properly in Module 3):** fewer off-platform workarounds, and less time between a dispatcher's change and the driver seeing it.
+
 ## 6. Cold-read self-review
 
 | Question | Your answer |
