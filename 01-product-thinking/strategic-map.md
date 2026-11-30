@@ -11,3 +11,5 @@
 - **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** V1 was a list of features with little priority. V3 starts from a specific user and their jobs, ranks features by effort and impact, covers monetization and retention, and flags tensions. It is more useful, but the AI didn't get smarter: the added PM knowledge in the prompt forced it to make trade-offs. Its ratings are still estimates. For example, it calls smart bottles high impact, and I'd want evidence before agreeing.
 
 **Key takeaway:** The AI produced all three maps quickly, but their usefulness depended on the context I gave it. It organised and generated options. The PM defines the user and the question, challenges unproven ratings like smart bottles, and decides what is worth building. AI executes, and the thinking and the decision stay with the PM.
+
+**Applied to RouteLogic:** I use the same test (does this feature answer a strategic question, backed by evidence?) in my problem hook. It is why Velocity adds no new features for 12 weeks and focuses on the core actions frontline teams depend on every day.
