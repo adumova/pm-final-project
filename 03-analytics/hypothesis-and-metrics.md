@@ -13,8 +13,8 @@
 | Metric | Type | Target | Why it matters |
 |---|---|---|---|
 | Coordinator NPS | North-star (output, lagging) | From −12 back above 0 | It fell 30 points in two years, and 4 of 5 churned accounts cite complexity |
-| Workflow completion past the compliance step | Leading indicator (input) | 48% → 60% in the 6-week pilot | It is where the daily workflow breaks, and the build can move it directly |
-| Compliance logging time | Leading indicator (input) | 14.6 → under 5 min | The biggest time gap (+11.6 min vs benchmark), over a third of the 31 minutes lost per day |
+| Workflow completion past the compliance step | Leading indicator (input) | 48% → 60% in the 6-week pilot | It is where the daily workflow breaks, and the build can move it directly. 71% of coordinators assign routes; 60% closes about half the gap to that step |
+| Compliance logging time | Leading indicator (input) | 14.6 → under 5 min in the pilot, on the way to the 3-min benchmark | The biggest time gap (+11.6 min vs benchmark), over a third of the 31 minutes lost per day |
 | Compliance record accuracy | Guardrail | No rise in errors | Faster must not mean wrong: compliance records have to stay correct |
 | Manager CSAT for compliance (3.9) and reporting (4.5) | Guardrail | No drop | Managers are the buyers; simplifying for the frontline must not cost their value |
 
