@@ -8,4 +8,4 @@
 - **The process, the 3 to 5 manual steps the user takes to get the job done:** 1. Reassign the route in RouteLogic. 2. Send the change again in WhatsApp, because the app takes 8–15 minutes with no notification. 3. Receive texts from drivers that stops are done. 4. Check the messages against the board, because status lags 20–60 minutes.
 - **Core frustration, the exact moment the process feels most “broken”:** Right after a reassignment. The dispatcher has changed the route but can't tell if the driver has seen it, so they message anyway. RouteLogic adds a step instead of removing one.
 - **The evidence, a specific quote or behavior from the research that proves this:** "We keep a WhatsApp group as the real system." (dispatcher, UXR-02) and "I can't trust the board." (night dispatcher, UXR-09)
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** 02-discovery/journey-map.html
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** ![RouteLogic future-state journey map](journey-map.png)
