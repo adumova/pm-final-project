@@ -31,7 +31,7 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 ## 5. Value proposition
 
-> For **frontline fleet coordinators**, we will **make seeing and acting on a live delivery update as quick as a group text, with enterprise features kept out of the way** because **today they leave RouteLogic for WhatsApp to get that speed, and our largest enterprise account is already trialling a leaner competitor**.
+> For **frontline fleet coordinators**, we will **make daily work faster, from live updates to compliance checks, and keep enterprise features out of the way**, because **they lose 31 minutes a day to workarounds and our biggest customer is trying a simpler rival**.
 
 **Vision:** RouteLogic is where live delivery work happens, so frontline teams no longer need a backup channel.
 
