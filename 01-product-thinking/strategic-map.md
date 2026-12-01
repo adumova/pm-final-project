@@ -14,6 +14,8 @@
 
 ## My RouteLogic discovery map
 
+![RouteLogic discovery map](strategic-map.png)
+
 **★ My bet: faster compliance logging.** It takes 14.6 min against a 3-min benchmark, only 48% of coordinators get past the step, and its CSAT is 2.2 out of 5 (dispatch board: 4.1).
 
 ### 1. Core jobs to be done, by role
