@@ -4,7 +4,7 @@
 > Do the lab in the **Module 1 · Exercise 1 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It's the discovery groundwork behind your `problem-hook.md`.
 
-**My RouteLogic discovery map:** [strategic-map.html](strategic-map.html)
+**My RouteLogic discovery map:** strategic-map.html
 
 ## Responses
 
