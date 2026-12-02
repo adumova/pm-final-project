@@ -25,8 +25,23 @@
 
 ## PRD snippets
 
-_The key elements of your simplified PRD._ _(added after Lab 2)_
+**Feature (Now):** B1 One-Click Compliance Checklist, pilot version: rules-based pre-fill from existing driver, vehicle and route records, no AI. 4-week pilot, 3 accounts, behind a feature flag.
+
+**Vision:** fleet coordinators clear the daily compliance step in under 5 minutes by confirming only what changed, with no loss of record accuracy.
+
+| Element | Detail |
+|---|---|
+| Primary metric | Workflow completion past the compliance step: 48% → 60% (leading: median time on the step, 14.6 → under 5 min) |
+| Guardrail | Compliance record error rate: no increase, checked weekly |
+| Must-haves | Pre-fill from one trusted record · three field states (unchanged / changed or stale / no data) · exceptions-first screen with "Confirm all unchanged" · hard stops on failed rules · today's record format, unchanged |
+| Key rule | "Confirm all" covers only unchanged, fresh fields; a blocked item (expired licence, overdue inspection, missing permit) can't be confirmed by any route, including editing |
+| Won't have (now) | AI or guessed values · zero-click auto-submit · new integrations · fixing source data · checklist content changes |
+| Evals | 100% of pre-filled values match their source · median time ≤ 5 min with 4 of 5 coordinators unaided · 100% of seeded rule failures blocked |
+
+Full sprint answers: [`prd-and-prototype.md`](prd-and-prototype.md)
 
 ## Wireframes / prototype
 
-_[screenshot or link to your prototype]_ _(added after Lab 2)_
+**Clickable prototype:** [https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ](https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ)
+
+Three screens: shift dashboard → exceptions-first checklist → submitted record with time on task. A dev switcher tests the Normal (5 exceptions), Zero exceptions and Stale source scenarios.
