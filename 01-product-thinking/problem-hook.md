@@ -12,11 +12,11 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 ## 2. The strategic crisis
 
-> If we do nothing for 12 months, the company will risk losing its largest enterprise account, and others, to leaner rivals, and RouteLogic will be seen as an admin system instead of a fast tool for daily delivery work.
+If we do nothing for 12 months, the company will risk losing its largest enterprise account, and others, to leaner rivals, and RouteLogic will be seen as an admin system instead of a fast tool for daily delivery work.
 
 ## 3. The moment of misery
 
-> The user is currently forced to work around RouteLogic, using WhatsApp, texts, calls and paper to coordinate time-sensitive deliveries, because the product is too slow to trust.
+The user is currently forced to work around RouteLogic, using WhatsApp, texts, calls and paper to coordinate time-sensitive deliveries, because the product is too slow to trust.
 
 **Evidence:**
 - A dispatcher's team uses WhatsApp as "the real system" because reassignments take 8–15 minutes to reach drivers (UXR-02, BUG-2044).
@@ -27,11 +27,11 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 ## 4. Problem hook
 
-> We must stop enterprise accounts leaving for leaner rivals by removing the daily friction that pushes frontline coordination out of RouteLogic.
+We must stop enterprise accounts leaving for leaner rivals by removing the daily friction that pushes frontline coordination out of RouteLogic.
 
 ## 5. Value proposition
 
-> For **frontline fleet coordinators**, we will **make daily work faster, from live updates to compliance checks, and keep enterprise features out of the way**, because **they lose 31 minutes a day to workarounds and our biggest customer is trying a simpler rival**.
+For **frontline fleet coordinators**, we will **make daily work faster, from live updates to compliance checks, and keep enterprise features out of the way**, because **they lose 31 minutes a day to workarounds and our biggest customer is trying a simpler rival**.
 
 **Vision:** RouteLogic is where live delivery work happens, so frontline teams no longer need a backup channel.
 
@@ -61,7 +61,7 @@ I know delivery and logistics operations, so I can judge the user problem and th
 
 ## 7. Finalized hypothesis _(completed in Module 3)_
 
-> Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet dispatchers will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.
+Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet dispatchers will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.
 
 ## Link to full artifact
 
