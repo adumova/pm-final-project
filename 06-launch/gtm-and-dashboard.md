@@ -26,4 +26,14 @@
 
 **Bad signals to watch:** high adoption with rising errors means rubber-stamping of pre-filled values. Low adoption in one account usually means poor source data there. Completion high in the pilot but flat at scale means the pilot result came from extra CS attention, not the feature.
 
-**Most likely decision: iterate.** Some accounts will likely have messier source data than the pilot accounts, so the first fix is better source mapping. **Double
+**Most likely decision: iterate.** Some accounts will likely have messier source data than the pilot accounts, so the first fix is better source mapping. **Double down** (move to the handoff step, B3) once completion stays at 60%+ with flat error rates across all accounts for 4 weeks.
+
+## Success dashboard
+
+| KPI | Baseline | Target | Measurement window |
+|---|---|---|---|
+| Adoption: coordinators using the new checklist each week | 0% (new feature) | 80% of coordinators in launched accounts | Weekly, first 4 weeks after launch |
+| Completion past the compliance step | 48% | 60% or higher, held at full scale | Weekly, weeks 9–16 |
+| Median compliance logging time | 14.6 min | Under 5 min | Weekly, weeks 9–16 |
+| Guardrail: compliance record error rate | Pre-pilot baseline (week 1) | No rise | Weekly, from launch onwards |
+| Coordinator NPS (lagging) | −12 | Back above 0 | Quarterly |
