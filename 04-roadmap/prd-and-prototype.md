@@ -6,9 +6,9 @@
 
 ## Responses
 
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
-- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+- **The "Now" feature I'm scoping (name + one-line core description):** B1 One-Click Compliance Checklist: turns the 14.6-minute compliance step into one pre-filled screen, where the coordinator reviews the checks, fixes exceptions and confirms in one go.
+- **My finalized Must-Haves (after overriding the AI):** 1. Pre-fill each field from one trusted record (driver, vehicle, route), using rules, no AI. 2. Three field states: unchanged, changed or stale (must be confirmed), and no data (typed by hand). 3. An exceptions-first screen: only changed, stale or empty fields are shown, and everything unchanged is confirmed in one action. 4. Hard stops: an expired licence, overdue inspection or missing permit blocks confirmation. 5. Submit in today's compliance record format, unchanged.
+- **What I demoted from Must → Should/Won't, and why:** I moved the manual fallback (M6) from Must to Should. When source systems are up, coordinators can still finish accurately without it, and the pilot runs behind a feature flag, so if a source fails we switch the flag off for that account and coordinators use today's form. I kept "where each value came from" (S1) as a Should: it helps catch rubber-stamping, but the pilot's weekly error-rate check already guards the accuracy guardrail.
+- **One thing my PRD makes explicit that a vague brief would have missed:** "Confirm all" only covers fields that are unchanged and fresh, and a blocked item, like an expired licence, can't be confirmed by any route, including editing. A vague brief like "make compliance one click" would have let a coordinator approve a non-compliant driver in one click, which breaks the accuracy guardrail on day 1.
+- **Where the prototype revealed a gap in my PRD logic (what I updated):** Excluding a driver with an expired licence keeps the compliance record correct, but the PRD never says what happens to that driver's route and van: in the prototype they simply stay on the list. I added an edge case: an excluded driver's route is flagged "needs reassignment" for dispatch. The Stale scenario also showed about 80 fields to confirm one by one. That is safe, but coordinators would likely give up, so I logged it as a question for the pilot: when most data is stale, should the step fall back to today's form instead?
+- **My shareable prototype URL:** https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ
