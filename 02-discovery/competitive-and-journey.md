@@ -9,3 +9,5 @@
 - **Core frustration, the exact moment the process feels most “broken”:** Right after a reassignment. The dispatcher has changed the route but can't tell if the driver has seen it, so they message anyway. RouteLogic adds a step instead of removing one.
 - **The evidence, a specific quote or behavior from the research that proves this:** "We keep a WhatsApp group as the real system." (dispatcher, UXR-02) and "I can't trust the board." (night dispatcher, UXR-09)
 - **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** ![RouteLogic future-state journey map](journey-map.png)
+
+_Mapped in Module 2, before the Module 3 data. The live-update journey above is still the dispatcher's daily pain and returns in the roadmap as B6 Driver Alert Notifications (Next). The Module 3 data then showed the compliance step is where the workflow breaks first (14.6 min vs 3, only 48% get past it), so that became the first fix._

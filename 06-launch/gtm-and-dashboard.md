@@ -6,7 +6,7 @@
 
 ## Go-to-market summary
 
-**Launching:** B1 One-Click Compliance Checklist, **only if the pilot meets its ship criteria** (completion past the compliance step up at least 12 points, from 48% to 60%, at p < 0.05, with no rise in compliance errors). The pilot is designed but hasn't run yet; if it lands below that, we iterate instead of launching.
+**Launching:** B1 One-Click Compliance Checklist, **only if the pilot meets its ship criteria** (completion past the compliance step up at least 12 points, from 48% to 60%, at p < 0.05, with compliance errors within 1 point of control and no drop in manager CSAT). The pilot is designed but hasn't run yet; if it lands below that, we iterate instead of launching.
 
 | Element | Plan |
 |---|---|
@@ -22,6 +22,7 @@
 **Timeline**
 - **Phase 1 · Beta (weeks 1–6):** the pilot in 3 accounts: 1 week baseline, 4 weeks A/B test, 1 week analysis.
 - **Phase 2 · Launch (weeks 7–8, only if ship criteria are met):** feature-flag ramp 25% → 50% → 100% of accounts, pausing if a guardrail moves; CS calls; walkthrough live; largest account first.
+- **Next on the roadmap (weeks 7–10, whatever the pilot shows):** B6 Driver Alert Notifications ships once the pilot has been read, so it can't affect the result. It fixes the dispatcher's WhatsApp workaround (UXR-02, BUG-2044).
 - **Phase 3 · Post-launch (weeks 9–16):** weekly metrics review, customer story published, then decide on the next leak (shift handoff, B3).
 
 **Bad signals to watch:** high adoption with rising errors means rubber-stamping of pre-filled values. Low adoption in one account usually means poor source data there. Completion high in the pilot but flat at scale means the pilot result came from extra CS attention, not the feature.
@@ -36,4 +37,5 @@
 | Completion past the compliance step | 48% | 60% or higher, held at full scale | Weekly, weeks 9–16 |
 | Median compliance logging time | 14.6 min | Under 5 min | Weekly, weeks 9–16 |
 | Guardrail: compliance record error rate | Pre-pilot baseline (week 1) | No rise | Weekly, from launch onwards |
+| Guardrail: manager CSAT, compliance and reporting | 3.9 and 4.5 | No drop | Monthly, from launch onwards |
 | Coordinator NPS (lagging) | −12 | Back above 0 | Quarterly |

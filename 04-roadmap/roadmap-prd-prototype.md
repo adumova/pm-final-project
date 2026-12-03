@@ -12,10 +12,10 @@
 
 | Lane | Features | Why |
 |---|---|---|
-| **Now** · 4-week pilot, 3 accounts | B1 One-Click Compliance Checklist · B9 Audit Trail Export | B1 is the only feature aimed at the 14.6-min step where 52% drop out. B9 protects the guardrail |
-| **Next** · general release, weeks 5–8 | B6 Driver Alert Notifications | Fixes the dispatcher's top workaround (UXR-02, BUG-2044), kept out of the pilot so the result stays clean |
+| **Now** · pilot in 3 accounts: 4-week A/B test (6 weeks with baseline and analysis) | B1 One-Click Compliance Checklist · B9 Audit Trail Export | B1 is the only feature aimed at the 14.6-min step where 52% drop out. B9 protects the guardrail |
+| **Next** · after the pilot decision, weeks 7–10 | B6 Driver Alert Notifications | Fixes the dispatcher's top workaround (UXR-02, BUG-2044), kept out of the pilot so the result stays clean |
 | **Later** | B3 Handoff · B2 Report auto-fill · B4 Mobile dashboard · B5 Progress indicator · B10 Training | B3 is the next leak (48% → 31%); the rest don't move the metric |
-| **Cut** | B7 AI ETA · B8 Manager analytics | Legacy noise (11% adoption) and a Sales request for a persona we're not serving |
+| **Cut** | B7 AI ETA · B8 Manager analytics | Legacy noise (9–23% adoption across roles) and a Sales request for a persona we're not serving |
 
 **Key decisions:**
 - **No true quick wins:** only B1 touches the moment of misery, so Now stays small.
@@ -44,4 +44,4 @@ Full sprint answers: [`prd-and-prototype.md`](prd-and-prototype.md)
 
 **Clickable prototype:** [https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ](https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ)
 
-Three screens: shift dashboard → exceptions-first checklist → submitted record with time on task. A dev switcher tests the Normal (5 exceptions), Zero exceptions and Stale source scenarios.
+Three screens: shift dashboard → exceptions-first checklist → submitted record with time on task. A demo scenario switcher tests the Normal (5 exceptions), Zero exceptions and Stale source scenarios.

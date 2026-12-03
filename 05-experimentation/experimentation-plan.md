@@ -17,8 +17,8 @@ A 4-week controlled pilot of B1 One-Click Compliance Checklist in 3 accounts, be
 | Hypothesis under test | I believe that the One-Click Compliance Checklist for fleet coordinators will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 12-percentage-point (25%) increase in completion past the compliance step within 4 weeks. We will protect compliance record accuracy throughout the test. |
 | Experiment design (A/B, etc.) | A/B test: 50/50 split by coordinator within the 3 pilot accounts, behind a feature flag. 4 weeks (4 weekly cycles) after a 1-week baseline |
 | Primary metric | Share of daily compliance checks completed (completion past the compliance step). Baseline 48%; minimum detectable effect 12 percentage points (48% → 60%) |
-| Guardrail metric | Compliance record error rate: investigate if the variant is more than 1 percentage point above control. Any blocked item being cleared stops the test immediately |
-| Decision rule (ship / kill / pivot) | **Ship** if completion improves by at least 12 points (48% → 60%) at p < 0.05 and the error rate is no more than 1 point above control after 4 weeks. **Iterate** if the direction is positive but the lift is below 12 points. **Kill** if completion shows no improvement or falls. The read date is fixed at the end of week 4; no results are reviewed before then |
+| Guardrail metric | 1. Compliance record error rate: investigate if the variant is more than 1 percentage point above control. Any blocked item being cleared stops the test immediately. 2. Manager CSAT for compliance (3.9) and reporting (4.5): no drop, surveyed in the pilot accounts at baseline and at the end of week 4 |
+| Decision rule (ship / kill / pivot) | **Ship** if completion improves by at least 12 points (48% → 60%) at p < 0.05 the error rate is no more than 1 point above control and manager CSAT doesn't drop, after 4 weeks. **Iterate** if the direction is positive but the lift is below 12 points. **Kill** if completion shows no improvement or falls. The read date is fixed at the end of week 4; no results are reviewed before then |
 
 ## Control and variant
 
@@ -34,6 +34,8 @@ A 4-week controlled pilot of B1 One-Click Compliance Checklist in 3 accounts, be
 About **270 daily checks per arm** are needed to detect 48% → 60% (80% power, 5% significance, two-sided). With about 30 coordinators across the 3 accounts, 15 per arm × 20 workdays gives about 300 checks per arm, so 4 weeks is enough.
 
 **Assumption to confirm in week 1:** the number of coordinators. If there are fewer, the test runs longer or accepts a larger minimum detectable effect.
+
+**Known limitation:** the same coordinator does a check every day, so their checks are not independent. The real sample is closer to 15 coordinators per arm than 300 checks, which makes the test less sensitive than the 270 suggests. If the result is borderline at week 4, the test is extended rather than called.
 
 ## Findings & decision _(after running it)_
 

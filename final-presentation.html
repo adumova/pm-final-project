@@ -223,7 +223,7 @@
   </div>
 
   <h3>Data-backed hypothesis</h3>
-  <div class="box bet"><p>Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet dispatchers will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.</p></div>
+  <div class="box bet"><p>Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet coordinators will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.</p></div>
 
   <div class="grid2" style="margin-top:6px">
     <div>
@@ -258,7 +258,7 @@
     <tr><td>Daily workflow completion</td><td>Compliance checks take 14.6 min vs 3; only 48% get past that step</td><td><b>Pivot:</b> the biggest leak is compliance, not live updates</td></tr>
     <tr><td>Account health &amp; CSAT</td><td>NPS +18 → −12; Core Dispatch 4.1 but Compliance 2.2</td><td>Confirmed the urgency; dispatch itself is not the main pain</td></tr>
   </table>
-  <p style="margin-top:10px"><b>Decision rule:</b> scale if completion past compliance reaches 60% with no rise in compliance errors. Pivot if logging gets faster but completion doesn't move. Stop if compliance errors rise.</p>
+  <p style="margin-top:10px"><b>Decision rule</b> (made precise on slide 4): <b>ship</b> at 60% or more with compliance errors and manager CSAT holding; <b>iterate</b> if logging gets faster but completion barely moves; <b>kill</b> if completion doesn't improve.</p>
 </section>
 
 <!-- 2 RESEARCH -->
@@ -294,7 +294,7 @@
 
   <h3>Future-state journey map</h3>
   <div class="img"><img src="https://raw.githubusercontent.com/adumova/pm-final-project/main/02-discovery/journey-map.png" alt="RouteLogic future-state journey map: Reassign, Confirm, Deliver, Monitor, with three competitive advantages"></div>
-  <p class="cap">Reassign → Confirm → Deliver → Monitor. <a href="https://github.com/adumova/pm-final-project/blob/main/02-discovery/journey-map.png" target="_blank" rel="noopener">Open the full-size journey map</a></p>
+  <p class="cap">Mapped in Module 2, before the data. The live-update journey is still the dispatcher's daily pain and returns as B6 Driver Alerts (Next on the roadmap); the Module 3 data showed compliance breaks the workflow first, so it became the first fix. <a href="https://github.com/adumova/pm-final-project/blob/main/02-discovery/journey-map.png" target="_blank" rel="noopener">Open the full-size journey map</a></p>
 </section>
 
 <!-- 3 BLUEPRINT -->
@@ -311,10 +311,10 @@
       <h3>Roadmap</h3>
       <table>
         <tr><th>Lane</th><th>Features and why</th></tr>
-        <tr><td>Now · 4-week pilot</td><td>B1 One-Click Compliance Checklist · B9 Audit Trail Export. B1 is the only feature aimed at the 14.6-min step; B9 protects the guardrail</td></tr>
-        <tr><td>Next · weeks 5–8</td><td>B6 Driver Alert Notifications: the dispatcher's top workaround (UXR-02, BUG-2044), kept out of the pilot so the result stays clean</td></tr>
+        <tr><td>Now · pilot, weeks 1–6</td><td>B1 One-Click Compliance Checklist · B9 Audit Trail Export. B1 is the only feature aimed at the 14.6-min step; B9 protects the guardrail</td></tr>
+        <tr><td>Next · weeks 7–10</td><td>B6 Driver Alert Notifications: the dispatcher's top workaround (UXR-02, BUG-2044), kept out of the pilot so the result stays clean</td></tr>
         <tr><td>Later</td><td>B3 Handoff · B2 Report auto-fill · B4 Mobile dashboard · B5 Progress indicator · B10 Training. B3 is the next leak (48% → 31%)</td></tr>
-        <tr><td>Cut</td><td>B7 AI ETA · B8 Manager analytics: legacy noise (11% adoption) and a Sales request for a persona we're not serving</td></tr>
+        <tr><td>Cut</td><td>B7 AI ETA · B8 Manager analytics: legacy noise (9–23% adoption across roles) and a Sales request for a persona we're not serving</td></tr>
       </table>
       <h3>Key decisions</h3>
       <ul>
@@ -359,16 +359,17 @@
         <tr><td>Control (A)</td><td>Today's compliance step: data re-entered field by field. 14.6 minutes against a 3-minute benchmark; only 48% get past it</td></tr>
         <tr><td>Variant (B)</td><td>B1 as in the PRD: pre-filled fields, only exceptions shown, everything unchanged confirmed in one action, hard stops on failed rules, today's record format</td></tr>
         <tr><td>Held constant</td><td>App version and all other screens, accounts and period, checklist rules, record format, notifications (B6 not shipped), no progress indicator (B5), same CS briefing, audit export (B9) for both</td></tr>
+        <tr><td>Guardrails</td><td>Compliance record error rate (within 1 point of control) · manager CSAT for compliance (3.9) and reporting (4.5), no drop</td></tr>
       </table>
       <h3>Hypothesis under test</h3>
       <p>I believe that the One-Click Compliance Checklist for fleet coordinators will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 12-percentage-point (25%) increase in completion past the compliance step within 4 weeks. We will protect compliance record accuracy throughout the test.</p>
     </div>
     <div>
       <h3>Shipping criteria</h3>
-      <div class="box ok"><div class="k">Ship</div><p>Completion improves by at least 12 points (48% → 60%) at p &lt; 0.05, and the compliance error rate is no more than 1 point above control, after 4 weeks.</p></div>
+      <div class="box ok"><div class="k">Ship</div><p>Completion improves by at least 12 points (48% → 60%) at p &lt; 0.05, the compliance error rate is no more than 1 point above control, and manager CSAT doesn't drop, after 4 weeks.</p></div>
       <div class="box" style="margin-top:10px"><div class="k">Iterate</div><p>The direction is positive, but the lift is below 12 points.</p></div>
       <div class="box warn" style="margin-top:10px"><div class="k">Kill</div><p>Completion shows no improvement or falls. Any blocked item being cleared stops the test immediately.</p></div>
-      <p class="cap" style="margin-top:10px">The read date is fixed at the end of week 4; no results are reviewed before then. <b>Assumption to confirm in week 1:</b> about 30 coordinators across the 3 accounts. If there are fewer, the test runs longer or accepts a larger minimum detectable effect.</p>
+      <p class="cap" style="margin-top:10px">The read date is fixed at the end of week 4; no results are reviewed before then. <b>Assumption to confirm in week 1:</b> about 30 coordinators across the 3 accounts. If there are fewer, the test runs longer or accepts a larger minimum detectable effect. <b>Known limitation:</b> each coordinator checks daily, so the real sample is closer to 15 people per arm than 300 checks; a borderline result extends the test rather than calling it.</p>
     </div>
   </div>
 </section>
@@ -379,7 +380,7 @@
   <div class="eyebrow">5 · Launch · Module 6</div>
   <h2>A targeted launch to existing coordinators, only if the pilot proves it works</h2>
 
-  <div class="box bet"><p><b>Conditional launch:</b> B1 launches only if the pilot meets its ship criteria (completion up at least 12 points, from 48% to 60%, at p &lt; 0.05, with no rise in compliance errors). The pilot is designed but hasn't run yet; if it lands below that, we iterate instead of launching.</p></div>
+  <div class="box bet"><p><b>Conditional launch:</b> B1 launches only if the pilot meets its ship criteria (completion up at least 12 points, from 48% to 60%, at p &lt; 0.05, with compliance errors within 1 point of control and no drop in manager CSAT). The pilot is designed but hasn't run yet; if it lands below that, we iterate instead of launching.</p></div>
 
   <div class="grid2" style="margin-top:6px">
     <div>
@@ -398,7 +399,7 @@
       <div class="flow">
         <div class="box"><div class="k">Weeks 1–6 · Beta</div>Pilot in 3 accounts: baseline, 4-week A/B test, analysis</div>
         <div class="arrow">→</div>
-        <div class="box"><div class="k">Weeks 7–8 · Launch</div>Flag ramp 25% → 50% → 100%, pausing if a guardrail moves; largest account first</div>
+        <div class="box"><div class="k">Weeks 7–8 · Launch</div>Flag ramp 25% → 50% → 100%, pausing if a guardrail moves; largest account first. B6 driver alerts follow in weeks 7–10</div>
         <div class="arrow">→</div>
         <div class="box"><div class="k">Weeks 9–16 · After</div>Weekly review, customer story, then the next leak (handoff, B3)</div>
       </div>
@@ -419,6 +420,7 @@
     <tr><td>Completion past the compliance step</td><td>48%</td><td>60% or higher, held at full scale</td><td>Weekly, weeks 9–16</td></tr>
     <tr><td>Median compliance logging time</td><td>14.6 min</td><td>Under 5 min</td><td>Weekly, weeks 9–16</td></tr>
     <tr><td>Guardrail: compliance record error rate</td><td>Pre-pilot baseline (week 1)</td><td>No rise</td><td>Weekly, from launch onwards</td></tr>
+    <tr><td>Guardrail: manager CSAT, compliance and reporting</td><td>3.9 and 4.5</td><td>No drop</td><td>Monthly, from launch onwards</td></tr>
     <tr><td>Coordinator NPS (lagging)</td><td>−12</td><td>Back above 0</td><td>Quarterly</td></tr>
   </table>
 </section>

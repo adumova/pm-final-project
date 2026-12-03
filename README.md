@@ -1,8 +1,8 @@
 # My Product: Product Management Final Project by Angica Dumova Bocevska
 
-> My final project for Product School's **Product Management** certification. One product concept, **StreamLine Spotlight** or **RouteLogic Velocity** (or my own initiative), taken from a raw problem to a launch-ready concept across six in-class labs, no homework required.
+> My final project for Product School's **Product Management** certification: **RouteLogic Velocity**, taken from a raw problem to a launch-ready concept across six in-class labs.
 
-This is a **template repo**. Click **Use this template → Create a new repository**, name it something like `pm-final-project`, and fill in one folder per module as you go. This is an **individual project**: your work is yours alone.
+**Final presentation:** [`final-presentation.html`](final-presentation.html) (download and open in a browser) · **Clickable prototype:** [B1 One-Click Compliance Checklist](https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ)
 
 ---
 
@@ -20,37 +20,39 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 | 5 | **Experimentation Plan** | M5 | ✅ | `05-experimentation/experimentation-plan.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ✅ | `06-launch/gtm-and-dashboard.md` |
 | 6 | **Individual Insights** (reflection) | M6 | ✅ | Filled in on the Final Project Deliverables Builder (also in `06-launch/individual-insights.md`) |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | ✅ | `final-presentation.html` |
 
 ## The project in one sentence
 
-_What is your product concept, who is it for, and what's the single bet you're making?_
-
 **RouteLogic Velocity:** for the fleet coordinators who run regional delivery fleets every day, my bet is that making the daily compliance step fast and safe (one pre-filled screen, exceptions only, hard stops on failed rules) will keep their work inside RouteLogic and stop enterprise accounts leaving for leaner rivals.
 
-## How to submit
+## Submission
 
-- In Module 6, open the **Final Project Deliverables Builder** (linked from the Module 6 deck). It pulls your deliverables from this repo, then you add your individual insights and download your presentation as an HTML file.
-- You have **7 days** from the day your cohort ends to submit your presentation and the link to this repo on the learning platform.
+The presentation (`final-presentation.html`) and the link to this repo are submitted on the Product School learning platform.
 
 ## Repo structure
 
 ```
 pm-final-project/
 ├── README.md                              ← this dashboard
+├── final-presentation.html                ← ★ final presentation (6 slides)
 ├── 01-product-thinking/
 │   ├── strategic-map.md                   ← M1 lab 1: strategic discovery map
+│   ├── strategic-map.png                  ← the discovery map image
 │   └── problem-hook.md                    ← M1 lab 2: problem hook + value prop ★ Deliverable 1
 ├── 02-discovery/
 │   ├── ai-synthesis.md                    ← M2 lab 1: product health & insights summary
-│   └── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   ├── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   └── journey-map.png                    ← future-state journey map image
 ├── 03-analytics/
 │   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
 ├── 04-roadmap/
 │   ├── roadmap-prd-prototype.md           ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
-│   └── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
+│   ├── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
+│   └── roadmap.png                        ← Now / Next / Later roadmap image
 ├── 05-experimentation/
 │   └── experimentation-plan.md            ← M5: experimentation plan          ★ Deliverable 5
 └── 06-launch/
-    └── gtm-and-dashboard.md               ← M6: GTM plan + success dashboard  ★ Deliverable 6
+    ├── gtm-and-dashboard.md               ← M6: GTM plan + success dashboard  ★ Deliverable 6
+    └── individual-insights.md             ← M6: individual insights (reflection)
 ```

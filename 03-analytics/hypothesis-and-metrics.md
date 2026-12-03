@@ -6,7 +6,7 @@
 
 ## Finalized product hypothesis
 
-Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet dispatchers will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.
+Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet coordinators will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.
 
 ## Success metrics
 
@@ -28,4 +28,4 @@ Based on interviews showing frontline teams work around RouteLogic because it is
 
 **Key learning:** my hook was right about the crisis, complexity drives churn, but wrong about where the leak is. Interviews pointed to live updates; the data shows compliance checks are the biggest time sink.
 
-**Decision rule:** scale if completion past compliance reaches 60% with no rise in compliance errors. Pivot if logging gets faster but completion doesn't move. Stop if compliance errors rise.
+**Decision rule (made precise in Module 5, `05-experimentation/experimentation-plan.md`):** **ship** if completion past the compliance step rises by at least 12 points (48% → 60%) at p < 0.05, compliance errors stay within 1 point of control and manager CSAT doesn't drop. **Iterate** if the direction is positive but the lift is below 12 points, for example logging gets faster but completion barely moves. **Kill** if completion doesn't improve or falls; any blocked item being cleared stops the test at once.
