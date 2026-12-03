@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity · Product Management Foundations Final Project · Angica Dumova Bocevska</title>
+<style>
+  :root{
+    --ink:#16202b; --muted:#5d6672; --line:#e3dfd5; --bg:#eeebe4; --paper:#fbfaf7; --night:#0b1015; --night2:#121a22;
+    --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --violet:#bf5af2;
+    --goldbg:#fff4e0; --goldb:#f5cf8f; --okbg:#e8f7ed; --okb:#a9dfbb; --redbg:#fdf0ee; --redb:#f1c2bb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Segoe UI",system-ui,-apple-system,sans-serif}
+  a{color:var(--c,#0a6fd6);font-weight:600}
+
+  /* ---------- route navigation ---------- */
+  nav{position:sticky;top:0;z-index:20;background:rgba(11,16,21,.94);backdrop-filter:blur(8px);border-bottom:1px solid #1c252e}
+  nav .in{max-width:1180px;margin:0 auto;padding:10px 28px 8px;display:flex;align-items:center;gap:28px}
+  nav .brand{color:#f4f2ec;font-weight:700;font-size:14px;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:9px}
+  nav .brand i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+  .track{position:relative;flex:1;display:flex;justify-content:space-between;height:44px}
+  .rail,.fill{position:absolute;top:13px;left:45px;height:2px;border-radius:2px}
+  .rail{right:45px;background:#25303a}
+  .fill{width:0;background:linear-gradient(90deg,var(--blue),var(--green),var(--orange),var(--violet));transition:width .8s ease}
+  .stop{position:relative;z-index:1;width:90px;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:#8b96a1;font-size:12px;font-weight:600}
+  .stop i{width:12px;height:12px;margin-top:8px;border-radius:3px;background:var(--night);border:2px solid var(--raw);transition:background .3s}
+  .stop.done i,.stop.on i{background:var(--raw)}
+  .stop.on span{color:#f4f2ec}
+  .stop:hover span{color:#f4f2ec}
+  .van{position:absolute;z-index:2;top:6px;left:39px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--vc,#0a84ff);box-shadow:0 0 0 6px color-mix(in srgb,var(--vc,#0a84ff) 25%,transparent);transition:left .8s ease,border-color .8s,box-shadow .8s;pointer-events:none}
+
+  /* ---------- cover ---------- */
+  .cover{position:relative;overflow:hidden;background:var(--night);color:#f4f2ec;min-height:calc(100vh - 62px);display:flex;align-items:center}
+  .cover .map{position:absolute;inset:0;width:100%;height:100%}
+  .cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,16,21,.97) 0%,rgba(11,16,21,.88) 34%,rgba(11,16,21,.15) 68%,rgba(11,16,21,0) 100%)}
+  .cover .content{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;padding:64px 28px}
+  .cover .eyebrow{color:var(--green)}
+  .cover h1{font-size:60px;line-height:1.04;letter-spacing:-.025em;margin:10px 0 14px;font-weight:750}
+  .cover .lead{color:#c9cdd2;font-size:20px;max-width:620px}
+  .cover .meta{display:flex;gap:28px;flex-wrap:wrap;color:#8b96a1;margin:22px 0 28px;font-size:15px}
+  .cover .meta b{color:#f4f2ec}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px}
+  .card{background:rgba(18,26,34,.78);border:1px solid #25303a;border-left:3px solid var(--raw);border-radius:12px;padding:14px 16px;font-size:15px;color:#c9cdd2;backdrop-filter:blur(6px)}
+  .card .k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--raw);margin-bottom:5px}
+  .card b{color:#fff}
+  .btn{display:inline-block;padding:11px 20px;border-radius:999px;background:#f4f2ec;color:var(--night);text-decoration:none;font-weight:700;margin:0 10px 8px 0}
+  .btn.ghost{background:transparent;color:#f4f2ec;border:1px solid #3a4652}
+  .btn.dark{background:var(--night);color:#f4f2ec}
+
+  /* ---------- slides ---------- */
+  .slide{--c:#0a6fd6;--ct:#e8f2ff;--cb:#bcd8fb;--raw:var(--blue);max-width:1180px;margin:28px auto;padding:30px 52px 48px;background:var(--paper);border:1px solid var(--line);border-radius:18px;scroll-margin-top:76px}
+  #s2,#s6{--c:#15803d;--ct:#e8f7ed;--cb:#b2e2c2;--raw:var(--green)}
+  #s3{--c:#b25d00;--ct:#fff2df;--cb:#f6cf96;--raw:var(--orange)}
+  #s4{--c:#8a3fc0;--ct:#f5ecfc;--cb:#ddc3f1;--raw:var(--violet)}
+  .strip{display:block;width:100%;height:auto;margin:0 0 14px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  h2{font-size:32px;line-height:1.15;letter-spacing:-.015em;margin:6px 0 22px;max-width:920px}
+  h3{font-size:13.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:26px 0 8px;display:flex;align-items:center;gap:8px}
+  h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--raw);flex:none}
+  p{margin:0 0 10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  .box.key{background:var(--ct);border-color:var(--cb)}
+  .box.bet{background:var(--goldbg);border-color:var(--goldb)}
+  .box.warn{background:var(--redbg);border-color:var(--redb)}
+  .box.ok{background:var(--okbg);border-color:var(--okb)}
+  .box .k{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .box.key .k{color:var(--c)}
+  .quote{font-size:21px;font-weight:600;line-height:1.35}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 6px}
+  th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{font-weight:700;width:30%}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 4px}
+  .stat{background:var(--night);color:#c9cdd2;border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--raw)}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff}
+  .stat .d{font-size:13px}
+  ul,ol{margin:4px 0 10px;padding-left:20px} li{margin-bottom:5px}
+  .img{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .img img{display:block;width:100%;height:auto}
+  .cap{font-size:13px;color:var(--muted);margin-top:6px}
+  .flow{display:flex;gap:10px;align-items:stretch;margin:10px 0 6px}
+  .flow .box{flex:1}
+  .arrow{align-self:center;font-size:22px;color:var(--raw)}
+
+  footer{position:relative;overflow:hidden;background:var(--night);color:#8b96a1;font-size:13px;text-align:center;padding:26px 28px 30px;margin-top:40px}
+  footer svg{display:block;width:100%;max-width:1180px;height:auto;margin:0 auto 12px}
+
+  @media (max-width:860px){
+    nav .brand span{display:none}
+    .stop{width:34px}.stop span{display:none}.rail,.fill{left:17px}.rail{right:17px}
+    .cover h1{font-size:40px}.cards,.grid2,.grid3,.stats{grid-template-columns:1fr}
+    .slide{padding:22px 22px 32px;margin:16px 10px}.flow{flex-direction:column}.arrow{transform:rotate(90deg)}h2{font-size:25px}
+  }
+  @media print{
+    nav{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .cover,.slide{break-after:page;min-height:auto}
+    .slide{border:0;margin:0 auto}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Slides"><div class="in">
+  <a class="brand" href="#top"><i></i><span>RouteLogic Velocity</span></a>
+  <div class="track">
+    <div class="rail"></div><div class="fill"></div>
+    <a class="stop" href="#s1" style="--raw:var(--blue)"><i></i><span>Strategy</span></a>
+    <a class="stop" href="#s2" style="--raw:var(--green)"><i></i><span>Research</span></a>
+    <a class="stop" href="#s3" style="--raw:var(--orange)"><i></i><span>Blueprint</span></a>
+    <a class="stop" href="#s4" style="--raw:var(--violet)"><i></i><span>Validation</span></a>
+    <a class="stop" href="#s5" style="--raw:var(--blue)"><i></i><span>Launch</span></a>
+    <a class="stop" href="#s6" style="--raw:var(--green)"><i></i><span>Story</span></a>
+    <div class="van" aria-hidden="true"></div>
+  </div>
+</div></nav>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <svg class="map" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="minor" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M46 0H0V46" fill="none" stroke="#141b22" stroke-width="1"/></pattern>
+      <pattern id="major" width="230" height="230" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M230 0H0V230" fill="none" stroke="#1b242d" stroke-width="3"/></pattern>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <rect width="1600" height="900" fill="#0b1015"/>
+    <path d="M0 760C180 720 300 800 420 900H0Z" fill="#081219"/>
+    <rect width="1600" height="900" fill="url(#minor)"/>
+    <rect width="1600" height="900" fill="url(#major)"/>
+    <g fill="none" stroke="#1d2730" stroke-width="7" stroke-linecap="round">
+      <path d="M560 900C700 760 820 700 1000 640S1400 560 1640 600"/>
+      <path d="M880 -20C900 200 940 380 1060 520S1260 780 1300 920"/>
+      <path d="M620 260C820 300 1040 260 1240 200S1520 140 1640 160"/>
+    </g>
+    <g transform="translate(140 0)">
+    <g fill="none" stroke-linecap="round">
+      <path d="M760 640C860 560 940 540 1040 480S1220 330 1320 300S1480 230 1600 120" stroke="#0a84ff" stroke-width="12" opacity=".35" filter="url(#glow)"/>
+      <path d="M760 640C900 640 1020 680 1140 630S1360 520 1460 540S1560 580 1620 520" stroke="#30d158" stroke-width="12" opacity=".35" filter="url(#glow)"/>
+      <path d="M760 640C800 500 860 400 950 320S1100 180 1200 140S1340 80 1420 40" stroke="#ff9f0a" stroke-width="12" opacity=".35" filter="url(#glow)"/>
+      <path d="M760 640C940 720 1120 760 1300 730S1520 720 1640 780" stroke="#bf5af2" stroke-width="12" opacity=".35" filter="url(#glow)"/>
+      <path id="r1" d="M760 640C860 560 940 540 1040 480S1220 330 1320 300S1480 230 1600 120" stroke="#0a84ff" stroke-width="3.5"/>
+      <path id="r2" d="M760 640C900 640 1020 680 1140 630S1360 520 1460 540S1560 580 1620 520" stroke="#30d158" stroke-width="3.5"/>
+      <path id="r3" d="M760 640C800 500 860 400 950 320S1100 180 1200 140S1340 80 1420 40" stroke="#ff9f0a" stroke-width="3.5"/>
+      <path id="r4" d="M760 640C940 720 1120 760 1300 730S1520 720 1640 780" stroke="#bf5af2" stroke-width="3.5"/>
+    </g>
+    <g fill="#0b1015" stroke-width="3">
+      <rect x="1033" y="473" width="14" height="14" rx="3" stroke="#0a84ff"/><rect x="1313" y="293" width="14" height="14" rx="3" stroke="#0a84ff"/>
+      <rect x="1133" y="623" width="14" height="14" rx="3" stroke="#30d158"/><rect x="1453" y="533" width="14" height="14" rx="3" stroke="#30d158"/>
+      <rect x="943" y="313" width="14" height="14" rx="3" stroke="#ff9f0a"/><rect x="1193" y="133" width="14" height="14" rx="3" stroke="#ff9f0a"/>
+      <rect x="1293" y="723" width="14" height="14" rx="3" stroke="#bf5af2"/>
+    </g>
+    <g>
+      <g><circle r="16" fill="#0a84ff" opacity=".22"/><circle r="7" fill="#fff" stroke="#0a84ff" stroke-width="3.5"/><animateMotion dur="38s" begin="0s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></g>
+      <g><circle r="16" fill="#0a84ff" opacity=".22"/><circle r="7" fill="#fff" stroke="#0a84ff" stroke-width="3.5"/><animateMotion dur="38s" begin="-19s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></g>
+      <g><circle r="16" fill="#30d158" opacity=".22"/><circle r="7" fill="#fff" stroke="#30d158" stroke-width="3.5"/><animateMotion dur="44s" begin="-3s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></g>
+      <g><circle r="16" fill="#30d158" opacity=".22"/><circle r="7" fill="#fff" stroke="#30d158" stroke-width="3.5"/><animateMotion dur="44s" begin="-25s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></g>
+      <g><circle r="16" fill="#ff9f0a" opacity=".22"/><circle r="7" fill="#fff" stroke="#ff9f0a" stroke-width="3.5"/><animateMotion dur="50s" begin="-6s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></g>
+      <g><circle r="16" fill="#ff9f0a" opacity=".22"/><circle r="7" fill="#fff" stroke="#ff9f0a" stroke-width="3.5"/><animateMotion dur="50s" begin="-31s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></g>
+      <g><circle r="16" fill="#bf5af2" opacity=".22"/><circle r="7" fill="#fff" stroke="#bf5af2" stroke-width="3.5"/><animateMotion dur="56s" begin="-9s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></g>
+      <g><circle r="16" fill="#bf5af2" opacity=".22"/><circle r="7" fill="#fff" stroke="#bf5af2" stroke-width="3.5"/><animateMotion dur="56s" begin="-37s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></g>
+    </g>
+    <circle cx="760" cy="640" r="26" fill="#fff" opacity=".08"/><circle cx="760" cy="640" r="12" fill="#fff"/><circle cx="760" cy="640" r="5" fill="#0b1015"/>
+    <g font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="15" font-weight="600" fill="#6b7782" letter-spacing=".04em">
+      <text x="736" y="686" fill="#c9cdd2">DC Malmö</text>
+      <text x="955" y="455">Malmö C</text>
+      <text x="1296" y="342">Lund</text>
+      <text x="1154" y="662">Hyllie</text>
+      <text x="1222" y="176">Burlöv</text>
+      <text x="1318" y="760">Limhamn</text>
+    </g>
+    </g>
+    <text x="150" y="860" font-family="Inter,Segoe UI,system-ui,sans-serif" font-style="italic" fill="#33414d" font-size="18" letter-spacing=".04em">Öresund</text>
+  </svg>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="eyebrow">Product Management Foundations · Final Project</div>
+    <h1>RouteLogic Velocity</h1>
+    <p class="lead">Winning back the frontline of a fleet platform that grew too complex, without losing the enterprise features customers buy it for.</p>
+    <div class="meta">
+      <span>By <b>Angica Dumova Bocevska</b></span>
+      <span>Path <b>RouteLogic Velocity (B2B)</b></span>
+      <span>Persona <b>Fleet coordinator (dispatcher)</b></span>
+    </div>
+    <div class="cards">
+      <div class="card" style="--raw:var(--orange)"><div class="k">The crisis</div>Coordinator NPS fell from <b>+18 to −12</b>; our largest account is trialling a leaner rival</div>
+      <div class="card" style="--raw:var(--green)"><div class="k">The bet</div>Make the daily <b>compliance step</b> fast and safe: <b>14.6 min → under 5</b></div>
+      <div class="card" style="--raw:var(--blue)"><div class="k">The proof</div>A 4-week A/B pilot: completion past the step <b>48% → 60%</b></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn" href="https://github.com/adumova/pm-final-project" target="_blank" rel="noopener">View the repo →</a><a class="btn ghost" href="https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ" target="_blank" rel="noopener">Open the prototype →</a></p>
+  </div>
+</section>
+
+<!-- 1 STRATEGY -->
+<section class="slide" id="s1">
+  <svg class="strip" viewBox="0 0 1076 30" aria-hidden="true"><path d="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--raw)" opacity=".55"/><rect x="2" y="9" width="12" height="12" rx="3" style="fill:var(--raw)"/><rect x="1062" y="9" width="12" height="12" rx="3" fill="#fbfaf7" stroke-width="2.5" style="stroke:var(--raw)"/><g><circle r="11" opacity=".2" style="fill:var(--raw)"/><circle r="5.5" fill="#fff" stroke-width="3" style="stroke:var(--raw)"/><animateMotion dur="18s" repeatCount="indefinite" path="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15"/></g></svg>
+  <div class="eyebrow">1 · Strategy · Modules 1 and 3</div>
+  <h2>Complexity is pushing frontline work out of RouteLogic, and putting our biggest accounts at risk</h2>
+
+  <div class="grid2">
+    <div>
+      <h3>The strategic crisis</h3>
+      <p>If we do nothing for 12 months, the company will risk losing its largest enterprise account, and others, to leaner rivals, and RouteLogic will be seen as an admin system instead of a fast tool for daily delivery work.</p>
+      <h3>The moment of misery</h3>
+      <p>The user is currently forced to work around RouteLogic, using WhatsApp, texts, calls and paper to coordinate time-sensitive deliveries, because the product is too slow to trust.</p>
+      <ul>
+        <li>A dispatcher's team uses WhatsApp as "the real system" because reassignments take 8–15 minutes to reach drivers (UXR-02, BUG-2044).</li>
+        <li>A driver texts the dispatcher rather than tap through three screens to mark a stop delivered (UXR-01, BUG-2055).</li>
+        <li>Five of seven drivers keep a paper manifest in case the app fails (UXR-12).</li>
+      </ul>
+      <p><b>Who:</b> coordinators and drivers are one loop. A slow driver app makes the coordinator's board wrong (UXR-09, BUG-2072).</p>
+    </div>
+    <div>
+      <div class="box key"><div class="k">Problem hook</div><p class="quote">We must stop enterprise accounts leaving for leaner rivals by removing the daily friction that pushes frontline coordination out of RouteLogic.</p></div>
+      <div class="box" style="margin-top:14px"><div class="k">Value proposition</div><p>For <b>frontline fleet coordinators</b>, we will <b>make daily work faster, from live updates to compliance checks, and keep enterprise features out of the way</b>, because <b>they lose 31 minutes a day to workarounds and our biggest customer is trying a simpler rival</b>.</p></div>
+      <div class="box" style="margin-top:14px"><div class="k">Vision</div><p>RouteLogic is where live delivery work happens, so frontline teams no longer need a backup channel.</p></div>
+    </div>
+  </div>
+
+  <h3>Data-backed hypothesis</h3>
+  <div class="box bet"><p>Based on interviews showing frontline teams work around RouteLogic because it is too slow (UXR-02, UXR-12), and data showing compliance checks take 14.6 minutes vs a 3-minute benchmark with only 48% of coordinators getting past that step, I believe that cutting the time and steps needed to log compliance checks for fleet dispatchers will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 25% increase in workflow completion past the compliance step (48% to 60%). I will protect compliance record accuracy and managers' satisfaction with compliance and reporting, and will make a go/no-go decision after a 6-week pilot.</p></div>
+
+  <div class="grid2" style="margin-top:6px">
+    <div>
+      <h3>Success metrics</h3>
+      <table>
+        <tr><th>Metric</th><th>Type</th><th>Target</th></tr>
+        <tr><td>Completion past the compliance step</td><td>Leading (input)</td><td>48% → 60% in the pilot. 71% of coordinators assign routes; 60% closes about half the gap to that step</td></tr>
+        <tr><td>Compliance logging time</td><td>Leading (input)</td><td>14.6 → under 5 min, on the way to the 3-min benchmark</td></tr>
+        <tr><td>Coordinator NPS</td><td>North star (lagging)</td><td>From −12 back above 0</td></tr>
+        <tr><td>Compliance record accuracy</td><td>Guardrail</td><td>No rise in errors</td></tr>
+        <tr><td>Manager CSAT (compliance 3.9, reporting 4.5)</td><td>Guardrail</td><td>No drop: managers are the buyers</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Strategy for the next 12 weeks</h3>
+      <table>
+        <tr><th>Decision</th><th>What and why</th></tr>
+        <tr><td>Do first</td><td>Faster compliance logging: 14.6 min vs 3, only 48% get past it, CSAT 2.2</td></tr>
+        <tr><td>Do next</td><td>Faster live updates and core actions (BUG-2044, 2072, 2055, 2079): strong interview evidence, not yet measured</td></tr>
+        <tr><td>Fix first, separate track</td><td>Crashes and offline (BUG-2031, 2050): a fast app that loses the route is not fast</td></tr>
+        <tr><td>Keep, but hide</td><td>Enterprise reporting: why customers buy (UXR-10), used by only 8% of coordinators</td></tr>
+        <tr><td>Validate next</td><td>Routing quality (BUG-2068): ask the evaluating account what drew them to the competitor</td></tr>
+        <tr><td>Not now</td><td>New features: all seven drivers want speed over new features (UXR-12)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>How the data changed my hypothesis</h3>
+  <table>
+    <tr><th>Snapshot</th><th>What it showed</th><th>Effect</th></tr>
+    <tr><td>Feature adoption by role</td><td>Coordinators use 3 core features; financial reporting 8%, AI ETAs 23%</td><td>Confirmed: they carry tools they don't use</td></tr>
+    <tr><td>Daily workflow completion</td><td>Compliance checks take 14.6 min vs 3; only 48% get past that step</td><td><b>Pivot:</b> the biggest leak is compliance, not live updates</td></tr>
+    <tr><td>Account health &amp; CSAT</td><td>NPS +18 → −12; Core Dispatch 4.1 but Compliance 2.2</td><td>Confirmed the urgency; dispatch itself is not the main pain</td></tr>
+  </table>
+  <p style="margin-top:10px"><b>Decision rule:</b> scale if completion past compliance reaches 60% with no rise in compliance errors. Pivot if logging gets faster but completion doesn't move. Stop if compliance errors rise.</p>
+</section>
+
+<!-- 2 RESEARCH -->
+<section class="slide" id="s2">
+  <svg class="strip" viewBox="0 0 1076 30" aria-hidden="true"><path d="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--raw)" opacity=".55"/><rect x="2" y="9" width="12" height="12" rx="3" style="fill:var(--raw)"/><rect x="1062" y="9" width="12" height="12" rx="3" fill="#fbfaf7" stroke-width="2.5" style="stroke:var(--raw)"/><g><circle r="11" opacity=".2" style="fill:var(--raw)"/><circle r="5.5" fill="#fff" stroke-width="3" style="stroke:var(--raw)"/><animateMotion dur="18s" begin="-4s" repeatCount="indefinite" path="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15"/></g></svg>
+  <div class="eyebrow">2 · Research · Module 2</div>
+  <h2>The real competitor isn't the leaner rival. It's a WhatsApp group</h2>
+
+  <div class="grid2">
+    <div>
+      <h3>Persona</h3>
+      <table>
+        <tr><td>Role</td><td>A fleet dispatcher at a regional delivery operator, who coordinates drivers in real time throughout the shift (UXR-02, UXR-09).</td></tr>
+        <tr><td>Goal</td><td>Get every stop delivered on time, adjusting routes as the day changes, from one view they can trust.</td></tr>
+        <tr><td>Friction</td><td>Changes and updates take 8–60 minutes to travel between dispatcher and driver, so the board is often wrong and they can't act on it (BUG-2044, BUG-2072).</td></tr>
+      </table>
+      <h3>The evidence</h3>
+      <div class="box key"><p class="quote">"We keep a WhatsApp group as the real system."</p><p class="cap">Dispatcher, UXR-02</p><p class="quote" style="margin-top:10px">"I can't trust the board."</p><p class="cap">Night dispatcher, UXR-09</p></div>
+    </div>
+    <div>
+      <h3>The workaround we're competing with</h3>
+      <p><b>External tools:</b> a WhatsApp group for route changes (UXR-02, "the real system") and texts from drivers reporting deliveries instead of tapping through three screens (UXR-01, BUG-2055).</p>
+      <p><b>The process today:</b></p>
+      <ol>
+        <li>Reassign the route in RouteLogic.</li>
+        <li>Send the change again in WhatsApp, because the app takes 8–15 minutes with no notification.</li>
+        <li>Receive texts from drivers that stops are done.</li>
+        <li>Check the messages against the board, because status lags 20–60 minutes.</li>
+      </ol>
+      <div class="box warn"><div class="k">Core frustration</div><p>Right after a reassignment. The dispatcher has changed the route but can't tell if the driver has seen it, so they message anyway. RouteLogic adds a step instead of removing one.</p></div>
+    </div>
+  </div>
+
+  <h3>Future-state journey map</h3>
+  <div class="img"><img src="https://raw.githubusercontent.com/adumova/pm-final-project/main/02-discovery/journey-map.png" alt="RouteLogic future-state journey map: Reassign, Confirm, Deliver, Monitor, with three competitive advantages"></div>
+  <p class="cap">Reassign → Confirm → Deliver → Monitor. <a href="https://github.com/adumova/pm-final-project/blob/main/02-discovery/journey-map.png" target="_blank" rel="noopener">Open the full-size journey map</a></p>
+</section>
+
+<!-- 3 BLUEPRINT -->
+<section class="slide" id="s3">
+  <svg class="strip" viewBox="0 0 1076 30" aria-hidden="true"><path d="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--raw)" opacity=".55"/><rect x="2" y="9" width="12" height="12" rx="3" style="fill:var(--raw)"/><rect x="1062" y="9" width="12" height="12" rx="3" fill="#fbfaf7" stroke-width="2.5" style="stroke:var(--raw)"/><g><circle r="11" opacity=".2" style="fill:var(--raw)"/><circle r="5.5" fill="#fff" stroke-width="3" style="stroke:var(--raw)"/><animateMotion dur="18s" begin="-8s" repeatCount="indefinite" path="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15"/></g></svg>
+  <div class="eyebrow">3 · Blueprint · Module 4</div>
+  <h2>The roadmap is built around one bet: the compliance step where 52% of coordinators drop out</h2>
+
+  <div class="img"><img src="https://raw.githubusercontent.com/adumova/pm-final-project/main/04-roadmap/roadmap.png" alt="RouteLogic Velocity Now / Next / Later roadmap"></div>
+  <p class="cap">Scored against my primary metric (completion past the compliance step, 48% → 60%). <a href="https://github.com/adumova/pm-final-project/blob/main/04-roadmap/roadmap.png" target="_blank" rel="noopener">Open the full-size roadmap</a></p>
+
+  <div class="grid2">
+    <div>
+      <h3>Roadmap</h3>
+      <table>
+        <tr><th>Lane</th><th>Features and why</th></tr>
+        <tr><td>Now · 4-week pilot</td><td>B1 One-Click Compliance Checklist · B9 Audit Trail Export. B1 is the only feature aimed at the 14.6-min step; B9 protects the guardrail</td></tr>
+        <tr><td>Next · weeks 5–8</td><td>B6 Driver Alert Notifications: the dispatcher's top workaround (UXR-02, BUG-2044), kept out of the pilot so the result stays clean</td></tr>
+        <tr><td>Later</td><td>B3 Handoff · B2 Report auto-fill · B4 Mobile dashboard · B5 Progress indicator · B10 Training. B3 is the next leak (48% → 31%)</td></tr>
+        <tr><td>Cut</td><td>B7 AI ETA · B8 Manager analytics: legacy noise (11% adoption) and a Sales request for a persona we're not serving</td></tr>
+      </table>
+      <h3>Key decisions</h3>
+      <ul>
+        <li><b>No true quick wins:</b> only B1 touches the moment of misery, so Now stays small.</li>
+        <li><b>One change in the pilot:</b> with B1 alone changing the workflow, a move from 48% to 60% is clearly caused by B1.</li>
+        <li><b>Where I overrode the AI:</b> B6 value 1 → 3 (it's the dispatcher's pain, not just the driver's), B5 Now → Later (it would muddy the pilot), B9 → Now (guardrail).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>PRD highlights · B1 One-Click Compliance Checklist</h3>
+      <div class="box key"><div class="k">Vision</div><p>Fleet coordinators clear the daily compliance step in under 5 minutes by confirming only what changed, with no loss of record accuracy.</p></div>
+      <table style="margin-top:10px">
+        <tr><td>Must-haves</td><td>Pre-fill from one trusted record · three field states (unchanged / changed or stale / no data) · exceptions-first screen with "Confirm all unchanged" · hard stops on failed rules · today's record format, unchanged</td></tr>
+        <tr><td>Key rule</td><td>"Confirm all" covers only unchanged, fresh fields; a blocked item (expired licence, overdue inspection, missing permit) can't be confirmed by any route, including editing</td></tr>
+        <tr><td>Won't have (now)</td><td>AI or guessed values · zero-click auto-submit · new integrations · fixing source data · checklist content changes</td></tr>
+        <tr><td>Evals</td><td>100% of pre-filled values match their source · median time ≤ 5 min with 4 of 5 coordinators unaided · 100% of seeded rule failures blocked</td></tr>
+      </table>
+      <div class="box ok" style="margin-top:12px"><div class="k">Clickable prototype</div><p>Shift dashboard → exceptions-first checklist → submitted record with time on task, with Normal, Zero-exception and Stale-source scenarios.</p><p><a href="https://claude.ai/artifact/GM2LWNGGZ3zEtwF6WGKBsQ" target="_blank" rel="noopener">Open the prototype →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 VALIDATION -->
+<section class="slide" id="s4">
+  <svg class="strip" viewBox="0 0 1076 30" aria-hidden="true"><path d="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--raw)" opacity=".55"/><rect x="2" y="9" width="12" height="12" rx="3" style="fill:var(--raw)"/><rect x="1062" y="9" width="12" height="12" rx="3" fill="#fbfaf7" stroke-width="2.5" style="stroke:var(--raw)"/><g><circle r="11" opacity=".2" style="fill:var(--raw)"/><circle r="5.5" fill="#fff" stroke-width="3" style="stroke:var(--raw)"/><animateMotion dur="18s" begin="-12s" repeatCount="indefinite" path="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15"/></g></svg>
+  <div class="eyebrow">4 · Validation · Module 5</div>
+  <h2>A 4-week A/B pilot, with the ship rule set before any data arrives</h2>
+
+  <div class="stats">
+    <div class="stat"><div class="n">48%</div><div class="d">baseline completion past the compliance step</div></div>
+    <div class="stat"><div class="n">+12 pts</div><div class="d">minimum detectable effect (48% → 60%)</div></div>
+    <div class="stat"><div class="n">~270</div><div class="d">daily checks needed per arm (80% power, 5% significance)</div></div>
+    <div class="stat"><div class="n">4 wks</div><div class="d">test, after a 1-week baseline (6 weeks in total)</div></div>
+  </div>
+
+  <p style="margin-top:16px">A 4-week controlled pilot of B1 in 3 accounts, behind a feature flag. Coordinators are split 50/50: half keep today's compliance step, half get B1. <b>Why this design:</b> 3 accounts are far too few to compare account against account, so the test randomises coordinators and counts daily compliance checks.</p>
+
+  <div class="grid2">
+    <div>
+      <h3>Control vs variant</h3>
+      <table>
+        <tr><td>Control (A)</td><td>Today's compliance step: data re-entered field by field. 14.6 minutes against a 3-minute benchmark; only 48% get past it</td></tr>
+        <tr><td>Variant (B)</td><td>B1 as in the PRD: pre-filled fields, only exceptions shown, everything unchanged confirmed in one action, hard stops on failed rules, today's record format</td></tr>
+        <tr><td>Held constant</td><td>App version and all other screens, accounts and period, checklist rules, record format, notifications (B6 not shipped), no progress indicator (B5), same CS briefing, audit export (B9) for both</td></tr>
+      </table>
+      <h3>Hypothesis under test</h3>
+      <p>I believe that the One-Click Compliance Checklist for fleet coordinators will result in more coordinators completing their daily workflow inside RouteLogic, as measured by a 12-percentage-point (25%) increase in completion past the compliance step within 4 weeks. We will protect compliance record accuracy throughout the test.</p>
+    </div>
+    <div>
+      <h3>Shipping criteria</h3>
+      <div class="box ok"><div class="k">Ship</div><p>Completion improves by at least 12 points (48% → 60%) at p &lt; 0.05, and the compliance error rate is no more than 1 point above control, after 4 weeks.</p></div>
+      <div class="box" style="margin-top:10px"><div class="k">Iterate</div><p>The direction is positive, but the lift is below 12 points.</p></div>
+      <div class="box warn" style="margin-top:10px"><div class="k">Kill</div><p>Completion shows no improvement or falls. Any blocked item being cleared stops the test immediately.</p></div>
+      <p class="cap" style="margin-top:10px">The read date is fixed at the end of week 4; no results are reviewed before then. <b>Assumption to confirm in week 1:</b> about 30 coordinators across the 3 accounts. If there are fewer, the test runs longer or accepts a larger minimum detectable effect.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 LAUNCH -->
+<section class="slide" id="s5">
+  <svg class="strip" viewBox="0 0 1076 30" aria-hidden="true"><path d="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--raw)" opacity=".55"/><rect x="2" y="9" width="12" height="12" rx="3" style="fill:var(--raw)"/><rect x="1062" y="9" width="12" height="12" rx="3" fill="#fbfaf7" stroke-width="2.5" style="stroke:var(--raw)"/><g><circle r="11" opacity=".2" style="fill:var(--raw)"/><circle r="5.5" fill="#fff" stroke-width="3" style="stroke:var(--raw)"/><animateMotion dur="18s" begin="-2s" repeatCount="indefinite" path="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15"/></g></svg>
+  <div class="eyebrow">5 · Launch · Module 6</div>
+  <h2>A targeted launch to existing coordinators, only if the pilot proves it works</h2>
+
+  <div class="box bet"><p><b>Conditional launch:</b> B1 launches only if the pilot meets its ship criteria (completion up at least 12 points, from 48% to 60%, at p &lt; 0.05, with no rise in compliance errors). The pilot is designed but hasn't run yet; if it lands below that, we iterate instead of launching.</p></div>
+
+  <div class="grid2" style="margin-top:6px">
+    <div>
+      <h3>Launch plan</h3>
+      <table>
+        <tr><td>Goal</td><td><b>Engagement:</b> coordinators use the new checklist every day and stop abandoning the step</td></tr>
+        <tr><td>Audience</td><td>Fleet coordinators at existing accounts, starting with our largest enterprise account and the accounts that cite complexity. Secondary: their operations managers</td></tr>
+        <tr><td>Tier</td><td><b>M (targeted):</b> existing customers, protects renewals (4 of 5 churned accounts cite complexity)</td></tr>
+        <tr><td>Channels</td><td>Owned in-app walkthrough and banner · owned CS-led rollout with pilot results · earned customer story. No paid channels</td></tr>
+        <tr><td>Enablement</td><td>CS one-pager, 2-minute demo, support FAQ, compliance fact sheet for managers and auditors, Sales battlecard</td></tr>
+        <tr><td>Ownership</td><td>PM (me): plan, go/no-go, metrics · Engineering lead: flag ramp, guardrail alerts · Designer: walkthrough · CS lead: rollout and FAQ · Account manager: largest account</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Timeline</h3>
+      <div class="flow">
+        <div class="box"><div class="k">Weeks 1–6 · Beta</div>Pilot in 3 accounts: baseline, 4-week A/B test, analysis</div>
+        <div class="arrow">→</div>
+        <div class="box"><div class="k">Weeks 7–8 · Launch</div>Flag ramp 25% → 50% → 100%, pausing if a guardrail moves; largest account first</div>
+        <div class="arrow">→</div>
+        <div class="box"><div class="k">Weeks 9–16 · After</div>Weekly review, customer story, then the next leak (handoff, B3)</div>
+      </div>
+      <h3>Bad signals to watch</h3>
+      <ul>
+        <li>High adoption with rising errors: rubber-stamping of pre-filled values.</li>
+        <li>Low adoption in one account: poor source data there.</li>
+        <li>High in the pilot, flat at scale: the result came from extra CS attention, not the feature.</li>
+      </ul>
+      <p><b>Most likely decision: iterate</b> on source mapping for messier accounts. <b>Double down</b> (move to B3) once completion stays at 60%+ with flat error rates across all accounts for 4 weeks.</p>
+    </div>
+  </div>
+
+  <h3>Success dashboard</h3>
+  <table>
+    <tr><th>KPI</th><th>Baseline</th><th>Target</th><th>Window</th></tr>
+    <tr><td>Adoption: coordinators using the new checklist each week</td><td>0% (new feature)</td><td>80% of coordinators in launched accounts</td><td>Weekly, first 4 weeks after launch</td></tr>
+    <tr><td>Completion past the compliance step</td><td>48%</td><td>60% or higher, held at full scale</td><td>Weekly, weeks 9–16</td></tr>
+    <tr><td>Median compliance logging time</td><td>14.6 min</td><td>Under 5 min</td><td>Weekly, weeks 9–16</td></tr>
+    <tr><td>Guardrail: compliance record error rate</td><td>Pre-pilot baseline (week 1)</td><td>No rise</td><td>Weekly, from launch onwards</td></tr>
+    <tr><td>Coordinator NPS (lagging)</td><td>−12</td><td>Back above 0</td><td>Quarterly</td></tr>
+  </table>
+</section>
+
+<!-- 6 STORY -->
+<section class="slide" id="s6">
+  <svg class="strip" viewBox="0 0 1076 30" aria-hidden="true"><path d="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--raw)" opacity=".55"/><rect x="2" y="9" width="12" height="12" rx="3" style="fill:var(--raw)"/><rect x="1062" y="9" width="12" height="12" rx="3" style="fill:var(--raw)"/><g><circle r="11" opacity=".2" style="fill:var(--raw)"/><circle r="5.5" fill="#fff" stroke-width="3" style="stroke:var(--raw)"/><animateMotion dur="18s" begin="-6s" repeatCount="indefinite" path="M8 15C150 3 260 27 400 15S650 3 800 15S1000 26 1068 15"/></g></svg>
+  <div class="eyebrow">6 · Story · Individual insights</div>
+  <h2>Interviews said live updates. The data said compliance. I followed the data</h2>
+
+  <div class="grid3">
+    <div class="box"><div class="k">Friction points</div><p>The hardest part was the pace. The time in class was short for reflecting and really understanding what was going on in each exercise, so it was easy to fill in the boxes without thinking them through. On day one I felt lost: too much material at once, and a lot of my energy went into GitHub and file handling rather than product thinking. I also noticed that I leaned on AI for much of the first draft, which made the work look finished before I had really understood it. What helped was doing some pre-work the evening before each session, taking it one step at a time, and making myself explain each decision in my own words before moving on. By day three, it felt like second nature.</p></div>
+    <div class="box key"><div class="k">Aha moment</div><p>When the Module 3 data contradicted my interviews. Everything in the research pointed to slow live updates and WhatsApp workarounds, and I was confident that was the problem. Then the numbers showed the real leak was the compliance step: 14.6 minutes instead of 3, and only 48% of coordinators getting past it. Following the data meant letting go of my own story, and that felt uncomfortable but right. The prototype then showed something I hadn't thought of either: blocking an unsafe driver solves compliance but creates a new problem for dispatch.</p></div>
+    <div class="box"><div class="k">Key learnings</div><p>Decide what success looks like before you see any results: the metric, the guardrail and the ship, iterate or kill rule. Score every feature against one metric, which makes it much easier to say no to loud requests. Look for the real leak in the data, not only in what users tell you. Use AI to get a fast first draft, then challenge it with your own evidence, because it made confident mistakes I had to correct. And when there are too few users for a proper A/B test, a smaller pilot with clear rules still tells you something.</p></div>
+  </div>
+
+  <p style="margin-top:26px"><a class="btn dark" href="https://github.com/adumova/pm-final-project" target="_blank" rel="noopener">View the full project repo →</a></p>
+</section>
+
+<footer>
+  <svg viewBox="0 0 1180 40" aria-hidden="true">
+    <g fill="none" stroke-width="2.5" stroke-linecap="round" opacity=".8">
+      <path id="f1" d="M10 20C200 8 380 32 590 20S980 8 1170 20" stroke="#0a84ff"/>
+    </g>
+    <g><circle r="9" fill="#30d158" opacity=".25"/><circle r="5" fill="#fff" stroke="#30d158" stroke-width="3"/><animateMotion dur="24s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></g>
+    <g><circle r="9" fill="#ff9f0a" opacity=".25"/><circle r="5" fill="#fff" stroke="#ff9f0a" stroke-width="3"/><animateMotion dur="24s" begin="-12s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></g>
+  </svg>
+  Angica Dumova Bocevska · Product Management Foundations · Final Project · RouteLogic Velocity
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    document.querySelectorAll('svg').forEach(function(s){ if (s.pauseAnimations) s.pauseAnimations(); });
+    document.documentElement.style.scrollBehavior = 'auto';
+  }
+  var stops = Array.prototype.slice.call(document.querySelectorAll('.stop'));
+  var van = document.querySelector('.van'), fill = document.querySelector('.fill');
+  var colours = ['#0a84ff','#30d158','#ff9f0a','#bf5af2','#0a84ff','#30d158'];
+  if (reduce) { van.style.transition = 'none'; fill.style.transition = 'none'; }
+  function centre(i){ return stops[i].offsetLeft + stops[i].offsetWidth / 2; }
+  var current = -1;
+  function setActive(i){
+    current = i;
+    stops.forEach(function(s, j){ s.classList.toggle('on', j === i); s.classList.toggle('done', j < i); });
+    var idx = Math.max(i, 0);
+    van.style.left = (centre(idx) - 8) + 'px';
+    van.style.setProperty('--vc', colours[idx]);
+    fill.style.width = i <= 0 ? '0px' : (centre(i) - centre(0)) + 'px';
+  }
+  var sections = ['s1','s2','s3','s4','s5','s6'].map(function(id){ return document.getElementById(id); });
+  function update(){
+    var line = window.innerHeight * 0.35, active = -1;
+    sections.forEach(function(sec, j){ if (sec.getBoundingClientRect().top <= line) active = j; });
+    if (active !== current) setActive(active);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', function(){ var c = current; current = -2; setActive(c); });
+  setActive(-1); update();
+})();
+</script>
+</body>
+</html>
